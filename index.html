@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+<title>تهنئة - أحمد</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  /* نفس الألوان والتصميم تماماً */
+  :root {
+    --blue:       #4A90D9;
+    --blue-light: #7FB8F0;
+    --blue-pale:  #B8D9F5;
+    --blue-deep:  #1B4F8A;
+    --blue-glow:  #3A7BC8;
+    --navy:       #0A1628;
+    --midnight:   #060D1A;
+    --white:      #EFF6FF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    background: var(--midnight);
+    font-family: 'Tajawal', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    position: relative;
+    width: 100%;
+  }
+
+  .sky {
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(26,60,110,0.9) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 20% 80%, rgba(20,45,90,0.5) 0%, transparent 60%),
+      linear-gradient(180deg, #060D1A 0%, #0A1628 50%, #060D1A 100%);
+    z-index: 0;
+  }
+
+  .stars { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--d,3s) ease-in-out infinite var(--dl,0s);
+  }
+  @keyframes twinkle {
+    0%,100% { opacity:.08; transform:scale(1); }
+    50%      { opacity:.95; transform:scale(1.5); }
+  }
+
+  /* الهلال - نفس الشكل */
+  .moon-wrap {
+    position: fixed;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    animation: moonRise 1.4s cubic-bezier(0.16,1,0.3,1) both, moonFloat 6s ease-in-out 1.4s infinite;
+  }
+  
+  @media (max-height: 700px) {
+    .moon-wrap { top: 15px; }
+  }
+  
+  @keyframes moonRise {
+    from { opacity:0; transform:translateX(-50%) translateY(50px); }
+    to   { opacity:1; transform:translateX(-50%) translateY(0); }
+  }
+  @keyframes moonFloat {
+    0%,100% { transform:translateX(-50%) translateY(0); }
+    50%      { transform:translateX(-50%) translateY(-8px); }
+  }
+
+  .moon { width: 80px; height: 80px; position:relative; }
+  @media (min-width: 768px) { .moon { width: 90px; height: 90px; } }
+
+  .moon-outer {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue-light) 0%, var(--blue) 60%, var(--blue-deep) 100%);
+    box-shadow:
+      0 0 30px rgba(74,144,217,0.7),
+      0 0 60px rgba(74,144,217,0.35),
+      0 0 100px rgba(74,144,217,0.18),
+      inset -6px -4px 15px rgba(26,79,138,0.4);
+    position: relative;
+    overflow: hidden;
+    animation: moonGlow 4s ease-in-out infinite;
+  }
+  
+  @keyframes moonGlow {
+    0%,100% { box-shadow:0 0 30px rgba(74,144,217,0.7),0 0 60px rgba(74,144,217,0.35),0 0 100px rgba(74,144,217,0.18),inset -6px -4px 15px rgba(26,79,138,0.4); }
+    50%      { box-shadow:0 0 50px rgba(74,144,217,1),0 0 90px rgba(74,144,217,0.55),0 0 140px rgba(74,144,217,0.28),inset -6px -4px 15px rgba(26,79,138,0.4); }
+  }
+
+  .moon-inner {
+    position: absolute;
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: var(--midnight);
+    top: -10px; right: -14px;
+  }
+  @media (min-width: 768px) { .moon-inner { width: 74px; height: 74px; top: -12px; right: -18px; } }
+  
+  .moon-outer::after {
+    content: '';
+    position: absolute;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    top: 25px; left: 10px;
+    box-shadow: 14px 16px 0 5px rgba(255,255,255,0.06), 4px 40px 0 3px rgba(255,255,255,0.04);
+  }
+  @media (min-width: 768px) { .moon-outer::after { width: 11px; height: 11px; top: 28px; left: 13px; box-shadow: 17px 18px 0 7px rgba(255,255,255,0.06), 5px 48px 0 4px rgba(255,255,255,0.04); } }
+
+  .moon-halo {
+    position: absolute;
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    border: 1px solid rgba(74,144,217,0.22);
+    top: -15px; left: -15px;
+    animation: haloPulse 4s ease-in-out infinite;
+  }
+  .moon-halo2 {
+    position: absolute;
+    width: 145px; height: 145px;
+    border-radius: 50%;
+    border: 1px solid rgba(74,144,217,0.1);
+    top: -32px; left: -32px;
+    animation: haloPulse 4s ease-in-out 1s infinite;
+  }
+  @media (min-width: 768px) {
+    .moon-halo { width: 130px; height: 130px; top: -20px; left: -20px; }
+    .moon-halo2 { width: 175px; height: 175px; top: -42px; left: -42px; }
+  }
+  
+  @keyframes haloPulse {
+    0%,100% { opacity:.4; transform:scale(1); }
+    50%      { opacity:1;  transform:scale(1.04); }
+  }
+
+  /* Confetti */
+  .confetti-wrap { position:fixed; inset:0; pointer-events:none; z-index:2; overflow:hidden; }
+  .particle {
+    position:absolute; top:-16px; border-radius:2px;
+    animation: fall var(--d,4s) linear var(--dl,0s) infinite;
+    opacity:0;
+  }
+  @keyframes fall {
+    0%   { transform:translateY(0) rotate(0deg); opacity:1; }
+    85%  { opacity:.8; }
+    100% { transform:translateY(105vh) rotate(700deg); opacity:0; }
+  }
+
+  /* Orbs */
+  .orb {
+    position:fixed; border-radius:50%; filter:blur(80px);
+    pointer-events:none; z-index:1;
+    animation: orbFloat var(--d,10s) ease-in-out infinite;
+  }
+  @keyframes orbFloat {
+    0%,100% { transform:translateY(0) scale(1);       opacity:var(--op,.12); }
+    50%      { transform:translateY(-30px) scale(1.1); opacity:calc(var(--op,.12)*1.8); }
+  }
+
+  /* المحتوى - محسن للجوال */
+  .content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 0 20px 20px;
+    margin-top: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: contentEntry 1s cubic-bezier(0.16,1,0.3,1) 0.4s both;
+    width: 100%;
+    max-width: 500px;
+  }
+  
+  @media (max-height: 700px) {
+    .content { margin-top: 70px; padding-bottom: 10px; }
+  }
+  
+  @keyframes contentEntry {
+    from { opacity:0; transform:translateY(30px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  .label {
+    font-size: 12px; letter-spacing:4px; color:var(--blue-pale);
+    font-weight:400; margin-bottom:8px;
+    opacity:0; animation:fadeUp .7s ease .9s forwards;
+  }
+
+  .name-arabic {
+    font-family:'Amiri', serif;
+    font-size: clamp(50px, 15vw, 120px);
+    font-weight:700; line-height:1.2;
+    background: linear-gradient(170deg,
+      #ffffff 0%,
+      var(--blue-pale) 22%,
+      var(--blue-light) 50%,
+      var(--blue) 78%,
+      var(--blue-deep) 100%
+    );
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+    filter: drop-shadow(0 0 20px rgba(74,144,217,0.75)) drop-shadow(0 0 40px rgba(74,144,217,0.3));
+    animation: namePulse 4s ease-in-out 2s infinite, fadeUp .9s ease 1.1s both;
+    display:block; opacity:0;
+    margin-bottom: 5px;
+    word-break: break-word;
+  }
+  
+  @keyframes namePulse {
+    0%,100% { filter:drop-shadow(0 0 20px rgba(74,144,217,0.75)) drop-shadow(0 0 40px rgba(74,144,217,0.3)); }
+    50%      { filter:drop-shadow(0 0 40px rgba(74,144,217,1))   drop-shadow(0 0 70px rgba(74,144,217,0.55)); }
+  }
+
+  .divider {
+    display:flex; align-items:center; gap:10px;
+    width:min(300px, 80vw); margin:12px 0;
+    opacity:0; animation:fadeUp .7s ease 1.4s forwards;
+  }
+  .divider-line {
+    flex:1; height:1px;
+    background:linear-gradient(90deg,transparent,rgba(74,144,217,0.55),transparent);
+  }
+  .divider-star { color:var(--blue-light); font-size:10px; animation:spinStar 10s linear infinite; }
+  @keyframes spinStar { to { transform:rotate(360deg); } }
+
+  .message {
+    font-size:clamp(22px, 7vw, 38px); 
+    font-weight:700;
+    color:var(--white); 
+    line-height:1.4;
+    text-shadow:0 0 25px rgba(74,144,217,0.3);
+    opacity:0; animation:fadeUp .8s ease 1.6s forwards;
+    margin: 5px 0;
+    word-break: break-word;
+  }
+
+  .sub-message {
+    font-family:'Amiri',serif; font-style:italic;
+    font-size:clamp(14px, 4.5vw, 18px);
+    color:rgba(184,217,245,0.65);
+    line-height:1.8; margin-top:8px;
+    opacity:0; animation:fadeUp .8s ease 1.9s forwards;
+  }
+
+  .share-btn {
+    margin-top: 28px; 
+    padding: 14px 32px;
+    border:1px solid rgba(74,144,217,0.5);
+    border-radius:100px;
+    background:rgba(74,144,217,0.1);
+    color:var(--blue-light);
+    font-family:'Tajawal',sans-serif;
+    font-size:16px; font-weight:700; letter-spacing:1px;
+    cursor:pointer;
+    display:inline-flex; align-items:center; gap:8px;
+    position:relative; overflow:hidden;
+    transition:all .35s ease;
+    opacity:0; animation:fadeUp .8s ease 2.2s forwards;
+    backdrop-filter:blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(74,144,217,0.5);
+    outline: none;
+    touch-action: manipulation;
+  }
+  
+  .share-btn:active {
+    transform: translateY(0) scale(0.97);
+    background: rgba(74,144,217,0.25);
+    border-color: rgba(74,144,217,0.8);
+  }
+  
+  .share-btn::before {
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(90deg,transparent,rgba(74,144,217,0.2),transparent);
+    transform:translateX(-100%); transition:transform .5s;
+  }
+  .share-btn:hover::before { transform:translateX(100%); }
+  
+  @media (hover: hover) {
+    .share-btn:hover {
+      background:rgba(74,144,217,0.22);
+      border-color:rgba(74,144,217,0.9);
+      box-shadow:0 0 30px rgba(74,144,217,0.35),inset 0 0 20px rgba(74,144,217,0.1);
+      color:#fff; transform:translateY(-3px);
+    }
+  }
+
+  .from-line {
+    margin-top: 20px; 
+    font-size: 11px; 
+    letter-spacing:2px;
+    color:rgba(74,144,217,0.38);
+    opacity:0; animation:fadeUp .8s ease 2.5s forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(15px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  .ripple {
+    position:absolute; border-radius:50%;
+    background:rgba(74,144,217,0.35);
+    transform:scale(0);
+    animation:rippleAnim .65s linear;
+    pointer-events:none;
+  }
+  @keyframes rippleAnim { to { transform:scale(4); opacity:0; } }
+
+  .toast {
+    position:fixed; bottom:25px; left:50%;
+    transform:translateX(-50%) translateY(100px);
+    background:var(--blue); color:#fff;
+    font-family:'Tajawal',sans-serif;
+    font-weight:700; font-size:14px;
+    padding:12px 28px; border-radius:100px;
+    transition:transform .45s cubic-bezier(0.16,1,0.3,1);
+    z-index:99; 
+    white-space: nowrap;
+    box-shadow:0 8px 25px rgba(74,144,217,0.45);
+    max-width: 90vw;
+    text-align: center;
+  }
+  .toast.show { transform:translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- نفس العناصر تماماً -->
+<div class="sky"></div>
+
+<div class="orb" style="width:350px;height:350px;background:rgba(26,79,138,0.45);top:-80px;left:50%;transform:translateX(-50%);--d:12s;--op:0.18;"></div>
+<div class="orb" style="width:220px;height:220px;background:rgba(58,123,200,0.3);bottom:12%;left:5%;--d:9s;--op:0.12;"></div>
+<div class="orb" style="width:200px;height:200px;background:rgba(74,144,217,0.25);bottom:18%;right:3%;--d:11s;--op:0.1;"></div>
+
+<div class="stars" id="stars"></div>
+<div class="confetti-wrap" id="confetti"></div>
+
+<!-- الهلال -->
+<div class="moon-wrap">
+  <div class="moon-halo2"></div>
+  <div class="moon-halo"></div>
+  <div class="moon">
+    <div class="moon-outer">
+      <div class="moon-inner"></div>
+    </div>
+  </div>
+</div>
+
+<!-- المحتوى - نفس النصوص -->
+<div class="content">
+  <div class="label"></div>
+
+  <span class="name-arabic">كل عام وأنتم بخير</span>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <span class="divider-star">✦</span>
+    <div class="divider-line"></div>
+  </div>
+
+  <div class="message">أحمد موفق سليمان</div>
+
+  <div class="sub-message"></div>
+
+  <button class="share-btn" id="shareBtn">
+    <span>🤍</span>
+    <span></span>
+  </button>
+
+  <div class="from-line"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  (function() {
+    // نجوم - نفس العدد
+    const starsEl = document.getElementById('stars');
+    for (let i = 0; i < 140; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      const size = Math.random() * 2.5 + 0.4;
+      s.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${2+Math.random()*5}s;--dl:${Math.random()*5}s;`;
+      starsEl.appendChild(s);
+    }
+
+    // كونفيتي - نفس الألوان
+    const confettiWrap = document.getElementById('confetti');
+    const colors = ['#4A90D9','#7FB8F0','#B8D9F5','#1B4F8A','#3A7BC8','#ffffff','#a8d4f5'];
+    for (let i = 0; i < 45; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.cssText = `left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};width:${3+Math.random()*6}px;height:${3+Math.random()*6}px;border-radius:${Math.random()>.5?'50%':'2px'};--d:${3+Math.random()*6}s;--dl:${Math.random()*7}s;`;
+      confettiWrap.appendChild(p);
+    }
+
+    // زر المشاركة
+    const shareBtn = document.getElementById('shareBtn');
+    const toast = document.getElementById('toast');
+    
+    function showToast(msg) {
+      toast.textContent = msg || '✨ تم نسخ التهنئة ✨';
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+    
+    function createRipple(e) {
+      const btn = e.currentTarget;
+      const ripple = document.createElement('span');
+      ripple.className = 'ripple';
+      const rect = btn.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      
+      let clientX = e.clientX;
+      let clientY = e.clientY;
+      
+      // للجوال
+      if (e.touches) {
+        clientX = e.touches[0].clientX;
+        clientY = e.touches[0].clientY;
+      }
+      
+      const x = clientX - rect.left - size/2;
+      const y = clientY - rect.top - size/2;
+      
+      ripple.style.cssText = `width:${size}px;height:${size}px;left:${x}px;top:${y}px;`;
+      btn.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 700);
+    }
+    
+    function burstConfetti() {
+      const bc = ['#4A90D9','#7FB8F0','#B8D9F5','#fff','#3A7BC8'];
+      for (let i = 0; i < 30; i++) {
+        const p = document.createElement('div');
+        p.style.cssText = `position:fixed;left:${15+Math.random()*70}%;top:-10px;width:${4+Math.random()*7}px;height:${4+Math.random()*7}px;border-radius:${Math.random()>.5?'50%':'2px'};background:${bc[Math.floor(Math.random()*bc.length)]};animation:fall ${1.5+Math.random()*2}s linear forwards;z-index:999;pointer-events:none;opacity:0;`;
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 4000);
+      }
+    }
+    
+    function handleShare(e) {
+      e.preventDefault();
+      createRipple(e);
+      
+      // نص التهنئة
+      const text = `✨ كل عام وأنت بخير ✨
+أحمد موفق سليمان
+تقبل الله طاعتك وجعل أيامك كلها سعادة ونور 🌙
+من قلب محب 🤍`;
+      
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {
+          fallbackCopy(text);
+        });
+      } else {
+        fallbackCopy(text);
+      }
+      
+      burstConfetti();
+      showToast('✨ تم نسخ التهنئة ✨');
+    }
+    
+    function fallbackCopy(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+    }
+    
+    shareBtn.addEventListener('click', handleShare);
+    shareBtn.addEventListener('touchstart', function(e) {
+      e.preventDefault(); // منع التمرير
+    }, { passive: false });
+    
+    // كونفيتي أولي
+    setTimeout(() => { burstConfetti(); }, 500);
+    setTimeout(() => { burstConfetti(); }, 1500);
+    
+    // تصحيح الشاشة
+    function adjustLayout() {
+      let vh = window.innerHeight * 0.01;
+      document.documentElement.style.setProperty('--vh', `${vh}px`);
+    }
+    
+    window.addEventListener('resize', adjustLayout);
+    window.addEventListener('orientationchange', function() {
+      setTimeout(adjustLayout, 100);
+    });
+    adjustLayout();
+  })();
+</script>
+</body>
+</html>
